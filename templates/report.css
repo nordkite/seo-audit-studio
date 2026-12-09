@@ -321,10 +321,14 @@ body {
   color: var(--c-ink);
 }
 
+/* Flex, not a 4-column grid: a column cannot shrink below its longest word,
+   so a long severity label (Russian, Estonian) pushed the row past the card.
+   Wrapping keeps an over-long set of labels inside the card instead. */
 .cover__counts {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 3mm;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 3mm 4mm;
   margin: 5mm 0 0;
   padding: 4.5mm 0 0;
   list-style: none;
@@ -744,6 +748,12 @@ code,
    ink/paper mixes above, so they follow the brand's surface like everything
    else. */
 
+/* Title and chart in one unbreakable block, so the title is never left alone
+   at the foot of a page with its bars on the next. */
+.chart {
+  break-inside: avoid;
+}
+
 .chart__title {
   font-size: calc(8pt * var(--text-scale));
   font-weight: 600;
@@ -1069,12 +1079,14 @@ code,
   min-width: 0;
 }
 
-/* A verbatim reference (URL, filename), not prose: monospace, may break anywhere. */
+/* A verbatim reference (URL, filename), not prose: monospace. It wraps at
+   spaces first and breaks inside a word only when that word cannot fit on a
+   line by itself (a long URL); break-all split ordinary words mid-way. */
 .evidence--verbatim .evidence__v {
   font-family: var(--font-mono);
   font-size: calc(7.8pt * var(--text-scale));
   color: var(--evidence-text, var(--ink));
-  word-break: break-all;
+  overflow-wrap: anywhere;
 }
 
 /* --- Passing checks ------------------------------------------------------ */

@@ -51,7 +51,7 @@
   },
   "severity": {
     "critical": "Критично",
-    "warning": "Предупреждение",
+    "warning": "Внимание",
     "opportunity": "Возможность",
     "pass": "Норма"
   },

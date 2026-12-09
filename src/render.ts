@@ -471,8 +471,10 @@ function categoryScores(scores: Report["scores"], s: Strings): string {
     })
     .join("");
   return rows
-    ? `<div class="chart__title">${esc(s.scores.title)}</div>
-       <div class="bars">${rows}</div>`
+    ? `<div class="chart">
+         <div class="chart__title">${esc(s.scores.title)}</div>
+         <div class="bars">${rows}</div>
+       </div>`
     : "";
 }
 
